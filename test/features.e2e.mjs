@@ -115,6 +115,7 @@ try {
   // 7c. host contact shown on the statement
   await page.fill("#contact", "hello@lakeside.example"); await page.waitForTimeout(250);
   assert.ok((await page.textContent("#view .st-foot")).includes("Contact") && (await page.textContent("#view .st-foot")).includes("hello@lakeside.example"));
+  assert.ok((await page.textContent("#view .st-foot")).includes("Not an Airbnb document. Not audited or verified."));
   ok("your contact appears at the bottom of the statement");
 
   // 8. calmer cursor on statement pages, playful cursor still on the homepage

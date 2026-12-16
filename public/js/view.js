@@ -179,7 +179,7 @@ export function renderStatement(root, data, opts = {}) {
 
   const foot = h("footer", "st-foot");
   if (brand.contact) foot.appendChild(h("span", "st-contact", `Questions about this statement? Contact ${brand.company || "your host"}: ${brand.contact}`));
-  foot.appendChild(h("span", "", `Figures from the Airbnb transaction report${data.createdAt ? " · generated " + new Date(data.createdAt).toLocaleDateString() : ""}.`));
+  foot.appendChild(h("span", "", `Prepared by ${brand.company || "the host"} with Mint Statements from the Airbnb transaction report the host uploaded${data.createdAt ? " · generated " + new Date(data.createdAt).toLocaleDateString() : ""}. Not an Airbnb document. Not audited or verified.`));
   const made = h("a", "", "Made with Mint Statements ✦"); made.href = "/"; foot.appendChild(made);
   card.appendChild(foot);
   root.appendChild(card);

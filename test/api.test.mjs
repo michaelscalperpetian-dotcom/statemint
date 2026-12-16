@@ -119,7 +119,9 @@ try {
     assert.equal((await req(stranger, "/api/account", { method: "DELETE", headers: { origin: "https://evil.example" } })).status, 403);
     const r = await req(stranger, "/api/account", { method: "DELETE" }); assert.equal(r.status, 200); assert.match(r.headers.get("set-cookie"), /Max-Age=0/);
     assert.equal((await req(stranger, "/api/me")).status, 401); assert.equal((await get(link.id, host)).status, 404); });
-  await ok("sign out ends the session", async () => {
+  await ok("sign out ends the session; another site can't sign you out", async () => {
+    assert.equal((await req(owner, "/api/auth/logout", { method: "POST", headers: { origin: "https://evil.example" } })).status, 403);
+    assert.equal((await req(owner, "/api/me")).status, 200);
     assert.equal((await req(owner, "/api/auth/logout", { method: "POST" })).status, 200); assert.equal((await req(owner, "/api/me")).status, 401); });
   if (process.env.RATE) await ok("rate limit: 31st link in an hour from one IP -> 429", async () => {
     let last; for (let i = 0; i < 31; i++) last = (await post(withEmail())).status; assert.equal(last, 429); });
