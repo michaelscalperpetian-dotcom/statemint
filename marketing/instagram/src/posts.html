@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;font-weight:200 800;src:url(bricolage-grotesque-latin-536d62.woff2)}
+@font-face{font-family:I;font-weight:100 900;src:url(inter-latin-bc0577.woff2)}
+:root{--ink:#0d1c17;--deep:#0b5d4b;--mint:#2fd3a0;--mint2:#b9f3dd;--gold:#f5c451;--bg:#f3f6f1}
+*{box-sizing:border-box}body{margin:0}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:I;color:var(--ink);padding:96px 88px}
+.dark{background:radial-gradient(900px 700px at 85% 0%,#1d5e47 0%,transparent 60%),#0c1a15;color:#fff}
+.light{background:radial-gradient(800px 600px at 100% 0%,#d8f6ea 0%,transparent 60%),var(--bg)}
+.brand{display:flex;align-items:center;gap:18px;font-family:B;font-weight:800;font-size:40px;letter-spacing:-.04em}
+.brand img{width:64px;height:64px;border-radius:16px}
+h1{font-family:B;font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:104px;margin:70px 0 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8ff5d1,#2fd3a0 55%,#f5c451);-webkit-background-clip:text;color:transparent}
+.light h1 em{background:none;color:var(--deep)}
+.sub{font-size:38px;line-height:1.35;margin-top:34px;opacity:.82;max-width:860px}
+.foot{position:absolute;left:88px;right:88px;bottom:80px;display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:600}
+.pill{background:var(--mint);color:var(--ink);border-radius:999px;padding:20px 34px;font-family:B;font-weight:800;font-size:34px;letter-spacing:-.02em}
+.card{background:#fff;color:var(--ink);border-radius:36px;padding:48px 52px;box-shadow:0 40px 100px rgba(0,0,0,.35)}
+.card .m{font-size:26px;letter-spacing:.14em;font-weight:700;color:#5c6b65}
+.card .t{font-family:B;font-weight:800;font-size:54px;letter-spacing:-.04em;margin:6px 0 22px}
+.row{display:flex;justify-content:space-between;font-size:34px;padding:20px 0;border-bottom:2px solid rgba(13,28,23,.08)}
+.row b{font-variant-numeric:tabular-nums;font-weight:600}
+.net{margin-top:26px;background:#0c1a15;color:#fff;border-radius:24px;padding:26px 32px}
+.net span{font-size:28px;opacity:.75}.net div{font-family:B;font-weight:800;font-size:76px;color:#8ff5d1;letter-spacing:-.03em}
+.tag{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.12em;color:#5c6b65;background:#eef3ef;border-radius:999px;padding:10px 20px;margin-bottom:18px}
+.steps{margin-top:70px;display:grid;gap:30px}
+.step{display:flex;gap:34px;align-items:center;background:#fff;border-radius:30px;padding:38px 42px;box-shadow:0 14px 40px rgba(13,28,23,.08)}
+.step i{flex:none;width:96px;height:96px;border-radius:28px;background:var(--deep);color:var(--mint);font-style:normal;font-family:B;font-weight:800;font-size:54px;display:grid;place-items:center}
+.step b{display:block;font-family:B;font-weight:800;font-size:44px;letter-spacing:-.03em}.step span{font-size:31px;color:#3f524b;line-height:1.35}
+.list{margin-top:60px;display:grid;gap:22px}
+.li{display:flex;gap:26px;align-items:flex-start;font-size:37px;line-height:1.3}
+.li:before{content:"";flex:none;width:44px;height:44px;margin-top:2px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b5d4b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat}
+.plans{margin-top:64px;display:grid;gap:26px}
+.plan{color:var(--ink);display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:30px;padding:40px 46px;box-shadow:0 14px 40px rgba(13,28,23,.08)}
+.plan.hi{background:var(--deep);color:#fff}
+.plan b{font-family:B;font-weight:800;font-size:52px;letter-spacing:-.03em}.plan small{display:block;font-size:30px;opacity:.75;margin-top:4px}
+.plan .p{font-family:B;font-weight:800;font-size:58px;letter-spacing:-.03em;text-align:right}.plan .p small{font-family:I;font-weight:500;display:inline;font-size:30px}
+.sheet{margin-top:60px;background:#fff;border-radius:28px;box-shadow:0 14px 40px rgba(13,28,23,.08);overflow:hidden;font-size:27px}
+.sheet div{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;border-bottom:2px solid #e8ede9}
+.sheet div span{padding:16px 18px;border-right:2px solid #e8ede9;white-space:nowrap;overflow:hidden}
+.sheet div:first-child{background:#eef3ef;font-weight:700}
+.x{color:#c0392b;font-weight:700}
+</style></head><body>
+
+<!-- 1. Intro -->
+<section class="post dark" id="p1">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1>Airbnb owner statements, <em>minted</em> from your CSV.</h1>
+ <div class="sub">For hosts who manage homes for owners.</div>
+ <div class="card" style="position:absolute;right:88px;left:300px;bottom:182px;padding:36px 42px;transform:rotate(-3deg)">
+  <div class="m" style="font-size:22px">OCTOBER 2026 · SAMPLE</div><div class="t" style="font-size:42px;margin-bottom:10px">Lakeview Cabin</div>
+  <div class="row" style="font-size:28px;padding:11px 0"><span>Airbnb payout</span><b>$2,575.00</b></div>
+  <div class="row" style="font-size:28px;padding:11px 0"><span>Your commission</span><b>−$515.00</b></div>
+  <div class="row" style="font-size:28px;padding:11px 0"><span>Cleaning</span><b>−$350.00</b></div>
+  <div class="net" style="padding:18px 26px"><span>Owner net</span><div style="font-size:58px">$1,710.00</div></div>
+ </div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="post light" id="p2">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1>Still building owner statements in a <em>spreadsheet</em>?</h1>
+ <div class="sheet">
+  <div><span>Date</span><span>Payout</span><span>Comm.</span><span>Owner</span></div>
+  <div><span>10/03</span><span>$812.40</span><span>=B2*0.2</span><span class="x">#REF!</span></div>
+  <div><span>10/09</span><span>$1,040.00</span><span>$208.00</span><span>$832.00</span></div>
+  <div><span>10/17</span><span>$722.60</span><span>??</span><span class="x">#VALUE!</span></div>
+ </div>
+ <div class="sub">Copying rows, fixing formulas, rechecking fees. Every month, for every owner.</div>
+ <div class="foot"><span>There's an easier way →</span><span class="pill">mintstatements.com</span></div>
+</section>
+
+<!-- 3. How it works -->
+<section class="post light" id="p3">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1>How it <em>works</em></h1>
+ <div class="steps">
+  <div class="step"><i>1</i><div><b>Export your Airbnb CSV</b><span>Earnings → Transaction history → Export CSV</span></div></div>
+  <div class="step"><i>2</i><div><b>Set the deal once</b><span>Your commission, cleaning and expenses, saved for every month after</span></div></div>
+  <div class="step"><i>3</i><div><b>Send the owner their statement</b><span>A private owner link, PDF or CSV</span></div></div>
+ </div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+
+<!-- 4. The statement -->
+<section class="post dark" id="p4">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 style="font-size:88px;margin-top:56px">What your owner <em>sees</em></h1>
+ <div class="card" style="margin-top:56px;transform:rotate(-2deg)">
+  <span class="tag">SAMPLE</span>
+  <div class="m">OCTOBER 2026</div><div class="t">Lakeview Cabin</div>
+  <div class="row"><span>Airbnb payout</span><b>$2,575.00</b></div>
+  <div class="row"><span>Your commission</span><b>−$515.00</b></div>
+  <div class="row"><span>Cleaning</span><b>−$350.00</b></div>
+  <div class="net"><span>Owner net</span><div>$1,710.00</div></div>
+ </div>
+ <div class="foot"><span>No spreadsheet needed.</span><span class="pill">mintstatements.com</span></div>
+</section>
+
+<!-- 5. Features -->
+<section class="post light" id="p5">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1>Everything you need. <em>Nothing</em> you don't.</h1>
+ <div class="list">
+  <div class="li">Commission, cleaning and expenses split the way your deal says</div>
+  <div class="li">Works when Airbnb already splits the payout with the owner</div>
+  <div class="li">Private owner links that only the owner's email can open</div>
+  <div class="li">Year summary for the whole year at once</div>
+  <div class="li">Your branding and logo on every statement</div>
+  <div class="li">Download as PDF or CSV</div>
+ </div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+
+<!-- 6. Pricing -->
+<section class="post dark" id="p6">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1>Simple <em>pricing</em></h1>
+ <div class="plans">
+  <div class="plan"><div><b>Free</b><small>1 property</small></div><div class="p">$0</div></div>
+  <div class="plan"><div><b>Host</b><small>Up to 5 properties</small></div><div class="p">$5<small>/mo</small></div></div>
+  <div class="plan hi"><div><b>Pro</b><small>Unlimited properties</small></div><div class="p">$15<small>/mo</small></div></div>
+ </div>
+ <div class="sub" style="font-size:34px">7-day free trial on Host and Pro. Cancel anytime. Yearly plans save more.</div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Start free</span></div>
+</section>
+</body></html>
