@@ -1,0 +1,11 @@
+Post these to my Instagram account @mintstatements using Claude in Chrome (I'm already logged in to instagram.com in Chrome).
+
+The files are in the "mintstatements-instagram" folder I downloaded. CAPTIONS.md has the caption for each file, in posting order.
+
+For each one, in the order listed in CAPTIONS.md:
+1. On instagram.com click "Create" (the + icon), upload the file, and keep the original size/crop.
+2. Paste the exact caption from CAPTIONS.md, including the hashtags.
+3. For reel-1.mp4 and reel-2.mp4, post them as Reels.
+4. Share it, then confirm it appears on the profile before moving on.
+
+Post only the first 2 today (post-1.png, then reel-1.mp4). Stop and ask me before posting anything else.
