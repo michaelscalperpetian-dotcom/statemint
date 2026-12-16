@@ -126,6 +126,9 @@ import { renderStatement } from "/js/view.js?v=02f4aca0";
 import { cursor, magnetic, toast, copy, store, celebrate } from "/js/fx.js?v=08d84acb";
 import { PLANS, limitLabel, billingConfig, startCheckout, openPortal, renewalNote } from "/js/plans.js?v=3444df30";
 import { ensureSession, fetchMe, signOut, deleteAllData } from "/js/account.js?v=e664cb33";
+// A file picked while the account check below is still running is kept, and opened once the page is ready.
+let earlyFile = null; const keepEarlyFile = e => { earlyFile = e.target.files[0] || earlyFile; };
+document.getElementById("file").addEventListener("change", keepEarlyFile);
 // signed in, and this browser's data is in step with the account (must come before anything reads the store)
 let me = await ensureSession();
 document.getElementById("acctWho").textContent = me.user.email;
@@ -691,9 +694,12 @@ function renderAudit() {
 }
 
 /* ---------- file, sample, listing/month ---------- */
-$("file").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return;
+function openFile(f) {
   if (f.size > 20 * 1024 * 1024) { toast("That file is over 20 MB. Export a shorter date range from Airbnb."); return; }
-  const r = new FileReader(); r.onload = () => loadCSV(String(r.result), f.name); r.onerror = () => toast("Couldn't read that file."); r.readAsText(f); e.target.value = ""; });
+  const r = new FileReader(); r.onload = () => loadCSV(String(r.result), f.name); r.onerror = () => toast("Couldn't read that file."); r.readAsText(f);
+}
+$("file").removeEventListener("change", keepEarlyFile);
+$("file").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; earlyFile = null; openFile(f); e.target.value = ""; });
 const drop = $("drop");
 ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("over")));
@@ -881,6 +887,7 @@ $("applyMap").onclick = () => {
 new IntersectionObserver(es => es.forEach(e => $("jump").classList.toggle("hide", e.isIntersecting)), { threshold: 0.05 }).observe($("out"));
 renderLinks(); renderPlan();
 const last = store.get("lastCSV"); if (last && last.text) loadCSV(last.text, last.name);
+if (earlyFile) { const f = earlyFile; earlyFile = null; $("file").value = ""; openFile(f); } // picked before the page was ready
 billingConfig().then(c => { billing = c; renderPlan(); if (current && isLocked(current.listing)) renderLocked(current.listing); });
 // coming back from Stripe with the Back button restores the page from cache: reset any "Opening…" buttons
 addEventListener("pageshow", e => { if (e.persisted) { renderPlan(); if (current && isLocked(current.listing)) renderLocked(current.listing); } });

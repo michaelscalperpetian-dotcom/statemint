@@ -195,5 +195,13 @@ const realErrors = errors.filter(e => !fontErr(e));
 writeFileSync(OUT + "/console.json", JSON.stringify({ errors, csp }, null, 1));
 assert.equal(csp.length, 0, "CSP violations: " + csp.join("\n")); ok("no Content-Security-Policy violations");
 assert.equal(realErrors.length, 0, "page errors: " + realErrors.join("\n")); ok("no JavaScript errors");
+
+// A file picked while the page is still checking the account (slow connection) is opened once the page is ready.
+{ const slowCtx = await browser.newContext(); await signIn(slowCtx, BASE, uniqueEmail("slow")); const sp = await slowCtx.newPage();
+  await sp.route("**/api/data", async route => { await new Promise(r => setTimeout(r, 2500)); await route.continue(); });
+  await sp.goto(BASE + "/app", { waitUntil: "commit" }); await sp.waitForSelector("#file", { state: "attached" });
+  await sp.setInputFiles("#file", csvPath);
+  await sp.waitForSelector("#view .st", { timeout: 15000 }); await slowCtx.close(); }
+ok("a CSV picked before the page has finished loading is still opened");
 await browser.close(); fake.close();
 console.log(`\n${n} browser checks passed`);
