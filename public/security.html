@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and data retention · Mint Statements</title>
+<meta name="description" content="How Mint Statements protects your data, and how long each kind of data is kept.">
+<link rel="canonical" href="https://mintstatements.com/security">
+<link rel="stylesheet" href="/fonts/fonts.css?v=3d755da3">
+<link rel="stylesheet" href="/css/app.css?v=0cecd334">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="dash-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="dash-wrap dash-bar legal-bar"><a class="logo" href="/"><i aria-hidden="true"></i>Mint Statements</a>
+  <nav class="legal-nav" aria-label="Legal pages"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a><a href="/security" aria-current="page">Security</a><a href="/accessibility">Accessibility</a></nav></header>
+<main class="dash-wrap legal" id="main">
+  <h1 class="dash-h">Security and data retention</h1>
+  <p class="help">Last updated December 17, 2026</p>
+  <div class="panel">
+
+    <p>This page describes how Mint Statements actually handles your data today. It sits alongside the <a href="/privacy">privacy policy</a>, which says what we collect and why. No system is perfectly secure, and this page isn't a guarantee.</p>
+
+    <h2>Connections and sign-in</h2>
+    <ul>
+      <li>Every page and request uses an encrypted HTTPS connection, and browsers are told never to use plain HTTP for the site.</li>
+      <li>You sign in with Google. We never see or store a password.</li>
+      <li>Your sign-in cookie can't be read by page scripts and is only sent over HTTPS. We store only a scrambled (hashed) copy of it. Sessions end when you sign out, or after 30 days.</li>
+    </ul>
+
+    <h2>Your Airbnb files and data</h2>
+    <ul>
+      <li>Your CSV is read in your browser. Its contents, your settings and saved statements are stored in your account in our database at Cloudflare, so they're on every device you sign in on.</li>
+      <li>There are no public file links. Our server checks who's signed in on every request, and each account can only reach its own data.</li>
+      <li>We use your data only to run Mint Statements for you. We don't sell it, use it for advertising, or use it for anything unrelated.</li>
+    </ul>
+
+    <h2>Owner links</h2>
+    <ul>
+      <li>Each link has a random 12-character ID that can't realistically be guessed. Changing the ID in the address doesn't open someone else's statement.</li>
+      <li>A link opens only for the owner's email address, after they sign in with that Google account, and for you.</li>
+      <li>Links are marked so search engines don't index them, and they don't pass the address on to other sites.</li>
+      <li>You choose how guest names appear: full names, first names only, or hidden.</li>
+      <li>Links stop working 30 days after they're made. You can delete one at any time from your dashboard.</li>
+      <li>We count how many times the owner opened a link. We don't keep a log of who opened it or from where.</li>
+    </ul>
+
+    <h2>How long we keep data</h2>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="How long data is kept"><table class="tbl legal-tbl">
+      <thead><tr><th scope="col">Data</th><th scope="col">How long</th></tr></thead>
+      <tbody>
+        <tr><td>Your account, CSV, settings and saved statements</td><td>Until you delete them or your account</td></tr>
+        <tr><td>Owner links</td><td>Stop opening after 30 days; deleted 90 days later, or sooner if you delete them</td></tr>
+        <tr><td>Sign-in sessions</td><td>Up to 30 days</td></tr>
+        <tr><td>Scrambled IP address (abuse protection)</td><td>24 hours</td></tr>
+        <tr><td>Free-trial record (scrambled code)</td><td>Kept after account deletion, so the trial can only be used once</td></tr>
+        <tr><td>Payment records</td><td>Kept by Stripe and Link under their own policies</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Deleting your data</h2>
+    <p>"Delete my saved data" in the app removes your CSV, settings and saved statements. "Delete my account" on your dashboard removes your account and everything stored for it (cancel any subscription first). Deleting an owner link removes it straight away.</p>
+
+    <h2>Payments</h2>
+    <p>Payments are handled by Stripe and its Link service. Card details go straight to them; we never receive or store them.</p>
+
+    <h2>If something goes wrong</h2>
+    <p>We keep a written plan for security incidents: stop the problem, sign everyone out, change our keys, and work out what was affected. If a breach affects your information, we'll tell you as the law requires.</p>
+
+    <h2>Report a security problem</h2>
+    <p>If you think you've found a security issue, please email <a href="mailto:support@mintstatements.com">support@mintstatements.com</a> and don't access other people's data. We'll reply within 5 business days.</p>
+
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <nav aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a><a href="/security">Security</a><a href="/accessibility">Accessibility</a><a href="mailto:support@mintstatements.com">support@mintstatements.com</a></nav>
+  <p>© 2026 Mint Statements, California, USA. Mint Statements is not affiliated with, endorsed or sponsored by Airbnb. Airbnb is a trademark of Airbnb, Inc.</p>
+</div></footer>
+</body>
+</html>

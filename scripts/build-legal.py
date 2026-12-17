@@ -1,10 +1,10 @@
-# Usage: python3 scripts/build-legal.py public   (regenerates terms, privacy, refunds and cookies pages)
+# Usage: python3 scripts/build-legal.py public   (regenerates the terms, privacy, refunds, cookies, security and accessibility pages)
 # Builds the legal pages from one layout so header, footer and placeholders stay identical.
 import sys
 COMPANY = "Mint Statements"   # the business's legal name (add "LLC" / "Inc." here if the registered name has one)
 RUN_BY = "" if COMPANY == "Mint Statements" else f", operated by {COMPANY},"   # only said when the legal name differs from the brand
 EMAIL = "support@mintstatements.com"
-UPDATED = "November 8, 2026"
+UPDATED = {"terms": "December 17, 2026", "privacy": "December 17, 2026", "refunds": "December 17, 2026", "cookies": "December 17, 2026", "security": "December 17, 2026", "accessibility": "December 17, 2026"}
 def page(slug, title, desc, body):
     return f'''<!doctype html>
 <html lang="en">
@@ -20,16 +20,16 @@ def page(slug, title, desc, body):
 <body class="dash-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="dash-wrap dash-bar legal-bar"><a class="logo" href="/"><i aria-hidden="true"></i>Mint Statements</a>
-  <nav class="legal-nav" aria-label="Legal pages">{"".join(f'<a href="/{s}"{" aria-current=\"page\"" if s==slug else ""}>{t}</a>' for s,t in [("terms","Terms"),("privacy","Privacy"),("refunds","Refunds"),("cookies","Cookies")])}</nav></header>
+  <nav class="legal-nav" aria-label="Legal pages">{"".join(f'<a href="/{s}"{" aria-current=\"page\"" if s==slug else ""}>{t}</a>' for s,t in [("terms","Terms"),("privacy","Privacy"),("refunds","Refunds"),("cookies","Cookies"),("security","Security"),("accessibility","Accessibility")])}</nav></header>
 <main class="dash-wrap legal" id="main">
   <h1 class="dash-h">{title}</h1>
-  <p class="help">Last updated {UPDATED}</p>
+  <p class="help">Last updated {UPDATED[slug]}</p>
   <div class="panel">
 {body}
   </div>
 </main>
 <footer class="site-foot"><div class="wrap">
-  <nav aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
+  <nav aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a><a href="/security">Security</a><a href="/accessibility">Accessibility</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
   <p>© 2026 {COMPANY}, California, USA. Mint Statements is not affiliated with, endorsed or sponsored by Airbnb. Airbnb is a trademark of Airbnb, Inc.</p>
 </div></footer>
 </body>
@@ -92,7 +92,7 @@ pages["privacy"] = ("Privacy policy", "What Mint Statements collects, why, who i
     <p>We don't track you across other websites, so browser "Do Not Track" and Global Privacy Control signals don't change anything here.</p>
 
     <h2>Cookies</h2>
-    <p>We use only the cookies needed to sign you in. See the <a href="/cookies">cookie policy</a>.</p>
+    <p>We use only the cookies needed to sign you in. How we protect data and how long each kind is kept is summarised on the <a href="/security">security and data retention</a> page. See the <a href="/cookies">cookie policy</a>.</p>
 
     <h2>Security</h2>
     <p>Data is sent over encrypted connections. Sign-in cookies can't be read by page scripts, only scrambled (hashed) copies of session tokens are stored, and each account can only reach its own data. No system is perfectly secure; if we learn of a breach affecting you, we'll tell you as the law requires.</p>
@@ -127,14 +127,15 @@ pages["terms"] = ("Terms of service", "The terms for using Mint Statements.", f'
       <li><b>Failed payments.</b> If a renewal payment fails, Stripe retries it. If it can't be collected, the subscription ends and your account returns to the Free plan.</li>
     </ul>
 
-    <h2>4. Your content</h2>
+    <h2>4. Your content and our software</h2>
     <p>What you upload and create stays yours. You give us permission to store and process it only to run Mint Statements for you, including showing owner links to the people you share them with. You're responsible for having the right to upload the information in your files, including guests' names and booking details, and to share statements with the owners you choose.</p>
+    <p>Mint Statements' software, website, design, text, logo and name belong to us or our licensors. These terms give you a limited, non-exclusive, non-transferable right to use the service while your account is open; they don't transfer any ownership to you. If you send us feedback or ideas, we may use them without owing you anything.</p>
 
     <h2>5. Owner links</h2>
     <p>Only the email address you enter (signed in with Google) and you can open an owner link. Links stop working 30 days after they're made. Make sure you enter the right email; you're responsible for who you share with.</p>
 
     <h2>6. Your numbers are your responsibility</h2>
-    <p>Mint Statements calculates statements from the Airbnb file you upload and the settings you enter. We don't receive data from Airbnb and don't check that your file is complete or accurate. Statements and reports are not Airbnb documents and are not audited, reviewed or certified by an accountant. Mint Statements is not accounting, tax, legal or financial advice.</p>
+    <p>Mint Statements calculates statements from the Airbnb file you upload and the settings you enter. We don't receive data from Airbnb and don't check that your file is complete or accurate. Statements and reports are not Airbnb documents and are not audited, reviewed or certified by an accountant. Mint Statements is a software tool, not an accounting firm, and it doesn't provide accounting, tax, legal, investment or financial advice. We don't promise that a statement is suitable for a tax filing or for formal accounting purposes.</p>
     <p>Review every statement before you send it or rely on it. Keep your own records, and check anything tax-related with a qualified professional. We work to make calculations correct, and if you find an error in our calculations, tell us and we'll fix it. But we don't guarantee that every file will produce an error-free statement. You remain responsible for your financial records, what you send to owners, and your tax obligations.</p>
 
     <h2>7. Acceptable use</h2>
@@ -158,7 +159,7 @@ pages["terms"] = ("Terms of service", "The terms for using Mint Statements.", f'
     <p><strong>If you break these terms.</strong> We'll normally tell you what's wrong and give you a reasonable chance to fix it or respond before we restrict your account. We may act first and tell you after where there's fraud, a security risk, harm to others or a legal requirement. If we close your account, you can ask for a copy of your data within 30 days unless the law prevents it. If we close it for reasons that aren't your fault, we'll refund any unused prepaid period.</p>
 
     <h2>8. Airbnb and other services</h2>
-    <p>Mint Statements is not affiliated with, endorsed or sponsored by Airbnb. Airbnb is a trademark of Airbnb, Inc. Sign-in is provided by Google and payments by Stripe; their terms apply to their services.</p>
+    <p>Mint Statements is an independent third-party software product. It is not affiliated with, endorsed or sponsored by Airbnb. Airbnb is a trademark of Airbnb, Inc. Sign-in is provided by Google and payments by Stripe; their terms apply to their services.</p>
 
     <h2>9. Ending your account</h2>
     <p>You can delete your account from your dashboard at any time (cancel any subscription first). We may suspend or close an account that breaks these terms, or close the service with at least 30 days' notice, in which case we'll refund any unused prepaid period.</p>
@@ -203,7 +204,7 @@ pages["refunds"] = ("Refund policy", "How cancelling and refunds work for Mint S
       <li>If we close the service, for any unused prepaid period.</li>
       <li>Where the law of the place you live gives you a right to a refund or to withdraw from the purchase.</li>
     </ul>
-    <p>Purchases are sold through Stripe's Link service as the merchant of record. Link support can also help with a payment and, under its own policies, may issue a refund within 60 days of a charge.</p>
+    <p>Purchases are sold through Stripe's Link service as the merchant of record. Link support can also help with a payment and, under its own policies, may issue a refund within 60 days of a charge. A refund Link issues under its own policy isn't limited by this policy.</p>
 
     <h2>How to ask</h2>
     <p>Email {E} from the email address you sign in with, and include the date and amount of the charge. We reply within 5 business days.</p>
@@ -223,13 +224,90 @@ pages["cookies"] = ("Cookie policy", "The cookies and browser storage Mint State
     <p>Both are strictly necessary: without them you can't sign in. They're first-party (set by mintstatements.com) and never used for tracking.</p>
 
     <h2>Browser storage</h2>
-    <p>The app keeps a copy of your work in your browser's local storage so it loads quickly and keeps working if your connection drops. It's cleared when you sign out.</p>
+    <p>The app keeps a copy of your work in your browser's local storage so it loads quickly and keeps working if your connection drops. It's cleared when you sign out, or when a different account signs in on the same browser.</p>
 
     <h2>Other sites</h2>
     <p>When you sign in, you're briefly on Google's site, and when you subscribe you're on Stripe's checkout. Those sites set their own cookies under their own policies. Mint Statements doesn't load any third-party scripts, fonts or trackers on its own pages.</p>
 
     <h2>Your choices</h2>
     <p>You can block or delete cookies in your browser settings, but you won't be able to sign in without the two above. Questions: {E}.</p>
+''')
+
+pages["security"] = ("Security and data retention", "How Mint Statements protects your data, and how long each kind of data is kept.", f'''
+    <p>This page describes how Mint Statements actually handles your data today. It sits alongside the <a href="/privacy">privacy policy</a>, which says what we collect and why. No system is perfectly secure, and this page isn't a guarantee.</p>
+
+    <h2>Connections and sign-in</h2>
+    <ul>
+      <li>Every page and request uses an encrypted HTTPS connection, and browsers are told never to use plain HTTP for the site.</li>
+      <li>You sign in with Google. We never see or store a password.</li>
+      <li>Your sign-in cookie can't be read by page scripts and is only sent over HTTPS. We store only a scrambled (hashed) copy of it. Sessions end when you sign out, or after 30 days.</li>
+    </ul>
+
+    <h2>Your Airbnb files and data</h2>
+    <ul>
+      <li>Your CSV is read in your browser. Its contents, your settings and saved statements are stored in your account in our database at Cloudflare, so they're on every device you sign in on.</li>
+      <li>There are no public file links. Our server checks who's signed in on every request, and each account can only reach its own data.</li>
+      <li>We use your data only to run Mint Statements for you. We don't sell it, use it for advertising, or use it for anything unrelated.</li>
+    </ul>
+
+    <h2>Owner links</h2>
+    <ul>
+      <li>Each link has a random 12-character ID that can't realistically be guessed. Changing the ID in the address doesn't open someone else's statement.</li>
+      <li>A link opens only for the owner's email address, after they sign in with that Google account, and for you.</li>
+      <li>Links are marked so search engines don't index them, and they don't pass the address on to other sites.</li>
+      <li>You choose how guest names appear: full names, first names only, or hidden.</li>
+      <li>Links stop working 30 days after they're made. You can delete one at any time from your dashboard.</li>
+      <li>We count how many times the owner opened a link. We don't keep a log of who opened it or from where.</li>
+    </ul>
+
+    <h2>How long we keep data</h2>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="How long data is kept"><table class="tbl legal-tbl">
+      <thead><tr><th scope="col">Data</th><th scope="col">How long</th></tr></thead>
+      <tbody>
+        <tr><td>Your account, CSV, settings and saved statements</td><td>Until you delete them or your account</td></tr>
+        <tr><td>Owner links</td><td>Stop opening after 30 days; deleted 90 days later, or sooner if you delete them</td></tr>
+        <tr><td>Sign-in sessions</td><td>Up to 30 days</td></tr>
+        <tr><td>Scrambled IP address (abuse protection)</td><td>24 hours</td></tr>
+        <tr><td>Free-trial record (scrambled code)</td><td>Kept after account deletion, so the trial can only be used once</td></tr>
+        <tr><td>Payment records</td><td>Kept by Stripe and Link under their own policies</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Deleting your data</h2>
+    <p>"Delete my saved data" in the app removes your CSV, settings and saved statements. "Delete my account" on your dashboard removes your account and everything stored for it (cancel any subscription first). Deleting an owner link removes it straight away.</p>
+
+    <h2>Payments</h2>
+    <p>Payments are handled by Stripe and its Link service. Card details go straight to them; we never receive or store them.</p>
+
+    <h2>If something goes wrong</h2>
+    <p>We keep a written plan for security incidents: stop the problem, sign everyone out, change our keys, and work out what was affected. If a breach affects your information, we'll tell you as the law requires.</p>
+
+    <h2>Report a security problem</h2>
+    <p>If you think you've found a security issue, please email {E} and don't access other people's data. We'll reply within 5 business days.</p>
+''')
+
+pages["accessibility"] = ("Accessibility statement", "Mint Statements' accessibility goals, what has been tested, and how to report a problem.", f'''
+    <p>We want everyone to be able to use Mint Statements, including people who use a keyboard, a screen reader or zoom. Our goal is to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+
+    <h2>What we've checked</h2>
+    <p>In November 2026, every page and every tab of the statement builder was checked with the axe-core accessibility tool and by moving through each page with only a keyboard. We fixed what we found, including:</p>
+    <ul>
+      <li>text colour contrast and a visible focus outline;</li>
+      <li>labels on every form field, and error messages that screen readers announce;</li>
+      <li>page landmarks, skip links and heading order;</li>
+      <li>table headers, and tables you can scroll with the keyboard;</li>
+      <li>text alternatives for meaningful images, with decorative ones hidden from screen readers.</li>
+    </ul>
+    <p>If your device is set to reduce motion, animations are turned off.</p>
+
+    <h2>Known limitations</h2>
+    <ul>
+      <li>The coin animation on the homepage is decorative and can't be operated by keyboard. Nothing in it is needed to use the site.</li>
+      <li>PDFs are made by your browser's "Save as PDF", so how accessible they are depends on your browser.</li>
+    </ul>
+
+    <h2>Tell us about a problem</h2>
+    <p>If something is hard to use, email {E}. Say which page and what happened. We'll reply within 5 business days and can send you a statement in another format in the meantime.</p>
 ''')
 
 for slug, (title, desc, body) in pages.items():
