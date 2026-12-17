@@ -12,6 +12,11 @@ export function sameKey(a, b) { if (typeof a !== "string" || typeof b !== "strin
 // Owner links stop working this long after they're made (the host makes a new one after that).
 export const LINK_DAYS = 30;
 export const linkExpiresAt = createdAt => createdAt + LINK_DAYS * 86400000;
+// Expired links are deleted this long after they expire. Links from before accounts existed (no owner) are
+// deleted as soon as they expire: no dashboard lists them, so nobody else could delete them.
+export const KEEP_EXPIRED_DAYS = 90;
+export const linkCleanup = (db, now) => db.prepare("DELETE FROM statements WHERE created_at < ? OR (user_id IS NULL AND created_at < ?)")
+  .bind(now - (LINK_DAYS + KEEP_EXPIRED_DAYS) * 86400000, now - LINK_DAYS * 86400000);
 // Two spellings of the same Gmail inbox (dots, +tags, googlemail.com) count as the same address.
 export function sameInbox(a, b) {
   const norm = e => { let [local = "", domain = ""] = String(e || "").trim().toLowerCase().split("@");

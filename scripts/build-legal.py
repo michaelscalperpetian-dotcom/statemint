@@ -61,7 +61,7 @@ pages["privacy"] = ("Privacy policy", "What Mint Statements collects, why, who i
     <p>Your Airbnb report contains information about your guests, and you may enter owners' email addresses. You're responsible for having the right to upload and share that information. We process it only to provide the service to you.</p>
 
     <h2>Who can see a statement you share</h2>
-    <p>Only the email address you entered for the owner, after they sign in with that Google account, and you. Owner links made before sign-in existed aren't tied to an email: anyone signed in who has one of those links can open it. Every owner link stops working 30 days after it's made, and you can delete any link sooner from your dashboard.</p>
+    <p>Only the email address you entered for the owner, after they sign in with that Google account, and you. Every owner link stops working 30 days after it's made and is deleted 90 days after that. You can delete any link sooner from your dashboard.</p>
 
     <h2>Who we share it with</h2>
     <ul>
@@ -74,7 +74,7 @@ pages["privacy"] = ("Privacy policy", "What Mint Statements collects, why, who i
     <h2>How long we keep it</h2>
     <ul>
       <li>Your account and what you've saved: until you delete it or delete your account.</li>
-      <li>Owner links: until you delete them or your account. They stop opening 30 days after they're made.</li>
+      <li>Owner links: they stop opening 30 days after they're made and are deleted 90 days later, or sooner if you delete them or your account.</li>
       <li>Sign-in sessions: up to 30 days. The scrambled IP address: 24 hours.</li>
       <li>Plan records: while your account exists. Stripe keeps its own payment records as the law requires.</li>
       <li>The free-trial record: kept after your account is deleted, so the trial can only be used once.</li>

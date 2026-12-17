@@ -1,4 +1,4 @@
-import { json, bad, randomId, ipHash, cleanSubmission, linkExpiresAt } from "../../_lib.js";
+import { json, bad, randomId, ipHash, cleanSubmission, linkExpiresAt, linkCleanup } from "../../_lib.js";
 import { requireUser } from "../../_auth.js";
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 const LIMIT_PER_HOUR = 30;
@@ -21,6 +21,8 @@ export async function onRequestPost({ request, env }) {
     env.DB.prepare("INSERT INTO statements (id, edit_key, data, created_at, ip_hash, user_id, owner_email) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, editKey, JSON.stringify(data), now, hash, user.id, ownerEmail),
     // keep rate-limit hashes for 24 hours only
     env.DB.prepare("UPDATE statements SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?").bind(now - 86400000),
+    // delete links 90 days after they expire, and expired links that have no owner account
+    linkCleanup(env.DB, now),
   ]);
   return json({ id, editKey, ownerEmail, expiresAt: linkExpiresAt(now) }, 201);
 }

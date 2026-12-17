@@ -50,6 +50,17 @@ try {
   await ok("a new link expires 30 days after it's made", async () => {
     const d = await (await get(created.id, host)).json(); assert.equal(d.expiresAt - d.createdAt, 30 * 86400000);
     assert.ok(Math.abs(created.expiresAt - (Date.now() + 30 * 86400000)) < 60000); });
+  await ok("clean-up: links are deleted 90 days after they expire; expired links with no owner account go at once", async () => {
+    const day = 86400000, ids = [];
+    for (let i = 0; i < 4; i++) ids.push((await (await post(withEmail())).json()).id);
+    const [old, recent, legacyOld, legacyLive] = ids;
+    const age = (id, days, extra = "") => execSync(`npx wrangler d1 execute statemint --local --command "UPDATE statements SET created_at = created_at - ${days * day}${extra} WHERE id = '${id}'"`, { stdio: "ignore" });
+    age(old, 121); age(recent, 119); age(legacyOld, 31, ", user_id = NULL"); age(legacyLive, 29, ", user_id = NULL");
+    assert.equal((await post(withEmail())).status, 201); // the clean-up runs whenever a link is made
+    assert.equal((await get(old, host)).status, 404);
+    assert.equal((await get(recent, host)).status, 410); // expired, but kept until 90 days after expiry
+    assert.equal((await get(legacyOld, owner)).status, 404);
+    assert.equal((await get(legacyLive, owner)).status, 200); });
   await ok("opening a link: signed out 401, someone else 403 (told who they're signed in as), the owner and the host 200", async () => {
     assert.equal((await get(created.id, null)).status, 401);
     const r = await get(created.id, stranger); assert.equal(r.status, 403); assert.equal((await r.json()).signedInAs, stranger.email);
