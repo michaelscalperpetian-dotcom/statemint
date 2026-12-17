@@ -386,7 +386,7 @@ html { scroll-behavior: smooth; }
 .legal { max-width: 760px; padding-bottom: 40px; }
 .legal .panel { font-size: 15px; line-height: 1.6; }
 .legal h2 { font-size: 20px; margin: 26px 0 8px; }
-.legal ul { padding-left: 20px; margin: 0; } .legal li { margin: 6px 0; }
+.legal ul, .legal ol { padding-left: 20px; margin: 0; } .legal li { margin: 6px 0; }
 .legal p { margin: 0 0 10px; }
 .tbl tr.is-expired td { color: var(--ink-3); } .tbl td.expired { font-weight: 650; color: #b5452c; }
 .trial-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #d6f5ea; color: #0b5c43; margin: 0 0 8px; }

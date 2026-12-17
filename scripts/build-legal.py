@@ -133,11 +133,29 @@ pages["terms"] = ("Terms of service", "The terms for using Mint Statements.", f'
     <h2>5. Owner links</h2>
     <p>Only the email address you enter (signed in with Google) and you can open an owner link. Links stop working 30 days after they're made. Make sure you enter the right email; you're responsible for who you share with.</p>
 
-    <h2>6. Check your numbers</h2>
-    <p>Mint Statements calculates from the file and settings you provide. It isn't accounting, tax, legal or financial advice, and we don't guarantee that results are error-free. Review every statement before you send it or rely on it, and check anything tax-related with a qualified professional.</p>
+    <h2>6. Your numbers are your responsibility</h2>
+    <p>Mint Statements calculates statements from the Airbnb file you upload and the settings you enter. We don't receive data from Airbnb and don't check that your file is complete or accurate. Statements and reports are not Airbnb documents and are not audited, reviewed or certified by an accountant. Mint Statements is not accounting, tax, legal or financial advice.</p>
+    <p>Review every statement before you send it or rely on it. Keep your own records, and check anything tax-related with a qualified professional. We work to make calculations correct, and if you find an error in our calculations, tell us and we'll fix it. But we don't guarantee that every file will produce an error-free statement. You remain responsible for your financial records, what you send to owners, and your tax obligations.</p>
 
     <h2>7. Acceptable use</h2>
-    <p>Don't use Mint Statements to break the law, to upload information you have no right to use, to harass anyone, to probe or disrupt the service or other accounts, or to resell it without our permission. We may suspend accounts that do.</p>
+    <p>You may not use Mint Statements to:</p>
+    <ol>
+      <li>break any law or help someone else do so;</li>
+      <li>upload files or personal information you have no right to use or share;</li>
+      <li>create statements you know are false or misleading, or alter figures to misstate what was earned or owed;</li>
+      <li>deceive property owners, lenders, landlords, tax authorities or anyone else with a statement;</li>
+      <li>access another person's account or an owner link that wasn't shared with you;</li>
+      <li>share your sign-in with people outside your business, or resell access without our written permission;</li>
+      <li>copy, decompile or reverse engineer the service, except where the law allows it despite this term;</li>
+      <li>scrape the service or send automated requests beyond normal use of the app;</li>
+      <li>overload, disrupt or probe the service for vulnerabilities (to report one, email <a href="mailto:support@mintstatements.com">support@mintstatements.com</a>);</li>
+      <li>upload malware or files designed to harm the service or its users;</li>
+      <li>get around plan limits, payment or other technical restrictions;</li>
+      <li>misuse Google sign-in, Stripe checkout or other connected services;</li>
+      <li>infringe anyone's intellectual property;</li>
+      <li>impersonate a person or business, or open accounts with false details.</li>
+    </ol>
+    <p><strong>If you break these terms.</strong> We'll normally tell you what's wrong and give you a reasonable chance to fix it or respond before we restrict your account. We may act first and tell you after where there's fraud, a security risk, harm to others or a legal requirement. If we close your account, you can ask for a copy of your data within 30 days unless the law prevents it. If we close it for reasons that aren't your fault, we'll refund any unused prepaid period.</p>
 
     <h2>8. Airbnb and other services</h2>
     <p>Mint Statements is not affiliated with, endorsed or sponsored by Airbnb. Airbnb is a trademark of Airbnb, Inc. Sign-in is provided by Google and payments by Stripe; their terms apply to their services.</p>
