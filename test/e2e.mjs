@@ -203,5 +203,12 @@ assert.equal(realErrors.length, 0, "page errors: " + realErrors.join("\n")); ok(
   await sp.setInputFiles("#file", csvPath);
   await sp.waitForSelector("#view .st", { timeout: 15000 }); await slowCtx.close(); }
 ok("a CSV picked before the page has finished loading is still opened");
+// Same for "Try with sample data" clicked while the page is still loading.
+{ const slowCtx = await browser.newContext(); await signIn(slowCtx, BASE, uniqueEmail("slowsample")); const sp = await slowCtx.newPage();
+  await sp.route("**/api/data", async route => { await new Promise(r => setTimeout(r, 2500)); await route.continue(); });
+  await sp.goto(BASE + "/app", { waitUntil: "commit" }); await sp.waitForSelector("#sample", { state: "attached" });
+  await sp.click("#sample");
+  await sp.waitForSelector("#view .st", { timeout: 15000 }); await slowCtx.close(); }
+ok("'Try with sample data' clicked before the page has finished loading still loads the sample");
 await browser.close(); fake.close();
 console.log(`\n${n} browser checks passed`);

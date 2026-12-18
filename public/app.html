@@ -129,6 +129,8 @@ import { ensureSession, fetchMe, signOut, deleteAllData } from "/js/account.js?v
 // A file picked while the account check below is still running is kept, and opened once the page is ready.
 let earlyFile = null; const keepEarlyFile = e => { earlyFile = e.target.files[0] || earlyFile; };
 document.getElementById("file").addEventListener("change", keepEarlyFile);
+const keepEarlySample = () => { earlyFile = "sample"; }; // the last early pick (file or sample) wins
+document.getElementById("sample").addEventListener("click", keepEarlySample);
 // signed in, and this browser's data is in step with the account (must come before anything reads the store)
 let me = await ensureSession();
 document.getElementById("acctWho").textContent = me.user.email;
@@ -703,7 +705,8 @@ $("file").addEventListener("change", e => { const f = e.target.files[0]; if (!f)
 const drop = $("drop");
 ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("over")));
-$("sample").onclick = () => loadCSV(SAMPLE_CSV, "sample-airbnb.csv");
+$("sample").removeEventListener("click", keepEarlySample);
+$("sample").onclick = () => { earlyFile = null; loadCSV(SAMPLE_CSV, "sample-airbnb.csv"); };
 $("listing").onchange = () => { refreshListingLabels(); refreshMonths(); loadSettingsUI(); renderExpenses(); loadNote(); firstRender = true; update(); };
 $("month").onchange = () => { loadSettingsUI(); renderExpenses(); loadNote(); firstRender = true; update(); };
 
@@ -887,7 +890,8 @@ $("applyMap").onclick = () => {
 new IntersectionObserver(es => es.forEach(e => $("jump").classList.toggle("hide", e.isIntersecting)), { threshold: 0.05 }).observe($("out"));
 renderLinks(); renderPlan();
 const last = store.get("lastCSV"); if (last && last.text) loadCSV(last.text, last.name);
-if (earlyFile) { const f = earlyFile; earlyFile = null; $("file").value = ""; openFile(f); } // picked before the page was ready
+if (earlyFile === "sample") { earlyFile = null; loadCSV(SAMPLE_CSV, "sample-airbnb.csv"); } // sample clicked before the page was ready
+else if (earlyFile) { const f = earlyFile; earlyFile = null; $("file").value = ""; openFile(f); } // picked before the page was ready
 billingConfig().then(c => { billing = c; renderPlan(); if (current && isLocked(current.listing)) renderLocked(current.listing); });
 // coming back from Stripe with the Back button restores the page from cache: reset any "Opening…" buttons
 addEventListener("pageshow", e => { if (e.persisted) { renderPlan(); if (current && isLocked(current.listing)) renderLocked(current.listing); } });
