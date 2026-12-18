@@ -125,7 +125,7 @@ import { parseCSV, toTransactions, detectColumns, listings, months, buildStateme
 import { renderStatement } from "/js/view.js?v=02f4aca0";
 import { cursor, magnetic, toast, copy, store, celebrate } from "/js/fx.js?v=08d84acb";
 import { PLANS, limitLabel, billingConfig, startCheckout, openPortal, renewalNote } from "/js/plans.js?v=3444df30";
-import { ensureSession, fetchMe, signOut, deleteAllData } from "/js/account.js?v=e664cb33";
+import { ensureSession, fetchMe, signOut, deleteAllData } from "/js/account.js?v=82363a13";
 // A file picked while the account check below is still running is kept, and opened once the page is ready.
 let earlyFile = null; const keepEarlyFile = e => { earlyFile = e.target.files[0] || earlyFile; };
 document.getElementById("file").addEventListener("change", keepEarlyFile);

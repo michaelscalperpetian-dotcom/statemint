@@ -29,7 +29,7 @@
 import { parseCSV, toTransactions, listings, months, monthLabel, money, SAMPLE_CSV } from "/js/engine.js?v=a224f7b6";
 import { toast, copy, store } from "/js/fx.js?v=08d84acb";
 import { PLANS, limitLabel, billingConfig, startCheckout, openPortal, renewalNote } from "/js/plans.js?v=3444df30";
-import { ensureSession, fetchMe, signOut, deleteAllData } from "/js/account.js?v=e664cb33";
+import { ensureSession, fetchMe, signOut, deleteAllData } from "/js/account.js?v=82363a13";
 let me = await ensureSession();
 const $ = s => document.getElementById(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

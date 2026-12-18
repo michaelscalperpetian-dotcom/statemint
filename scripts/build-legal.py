@@ -4,7 +4,7 @@ import sys
 COMPANY = "Mint Statements"   # the business's legal name (add "LLC" / "Inc." here if the registered name has one)
 RUN_BY = "" if COMPANY == "Mint Statements" else f", operated by {COMPANY},"   # only said when the legal name differs from the brand
 EMAIL = "support@mintstatements.com"
-UPDATED = {"terms": "December 17, 2026", "privacy": "December 17, 2026", "refunds": "December 17, 2026", "cookies": "December 17, 2026", "security": "December 17, 2026", "accessibility": "December 17, 2026"}
+UPDATED = {"terms": "December 17, 2026", "privacy": "December 18, 2026", "refunds": "December 17, 2026", "cookies": "December 17, 2026", "security": "December 18, 2026", "accessibility": "December 17, 2026"}
 def page(slug, title, desc, body):
     return f'''<!doctype html>
 <html lang="en">
@@ -49,7 +49,7 @@ pages["privacy"] = ("Privacy policy", "What Mint Statements collects, why, who i
       <li><b>Owner links.</b> When you create an owner link we store that one statement (the figures, guest names in the form you chose to show, your branding and note), the owner's email address, and how many times it was opened.</li>
       <li><b>Your plan.</b> If you subscribe we store your plan, its status and the IDs Stripe gives your customer record and subscription. We never receive or store card details.</li>
       <li><b>Free-trial record.</b> If you start a plan or free trial, we keep a scrambled code made from your Google account ID, even after you delete your account, only so the free trial can't be claimed twice. It can't be turned back into your email or name.</li>
-      <li><b>Abuse protection.</b> To limit how many owner links can be created from one network, we keep a scrambled (keyed hash) form of your IP address for 24 hours, then delete it.</li>
+      <li><b>Abuse protection.</b> To stop abuse, we use a scrambled (keyed hash) form of your IP address to limit how many requests one network can make, such as sign-in attempts and owner links. The scrambled form stored with an owner link is deleted after 24 hours; request counts are deleted within about 20 minutes.</li>
       <li><b>Technical data.</b> Our host, Cloudflare, processes your IP address and basic request details to deliver the site and protect it from attacks.</li>
     </ul>
     <p>We don't use analytics, advertising or tracking tools, we don't build profiles about you, and we don't sell or share your personal information for advertising.</p>
@@ -75,7 +75,7 @@ pages["privacy"] = ("Privacy policy", "What Mint Statements collects, why, who i
     <ul>
       <li>Your account and what you've saved: until you delete it or delete your account.</li>
       <li>Owner links: they stop opening 30 days after they're made and are deleted 90 days later, or sooner if you delete them or your account.</li>
-      <li>Sign-in sessions: up to 30 days. The scrambled IP address: 24 hours.</li>
+      <li>Sign-in sessions: up to 30 days. The scrambled IP address: 24 hours with owner links, about 20 minutes in request counts.</li>
       <li>Plan records: while your account exists. Stripe keeps its own payment records as the law requires.</li>
       <li>The free-trial record: kept after your account is deleted, so the trial can only be used once.</li>
     </ul>
@@ -241,6 +241,7 @@ pages["security"] = ("Security and data retention", "How Mint Statements protect
       <li>Every page and request uses an encrypted HTTPS connection, and browsers are told never to use plain HTTP for the site.</li>
       <li>You sign in with Google. We never see or store a password.</li>
       <li>Your sign-in cookie can't be read by page scripts and is only sent over HTTPS. We store only a scrambled (hashed) copy of it. Sessions end when you sign out, or after 30 days.</li>
+      <li>Sign-in, account, billing and saving requests are limited per network over each 10-minute window, to slow down automated abuse. If you hit a limit you'll be asked to wait a few minutes; unsaved changes stay in your browser and save automatically afterwards.</li>
     </ul>
 
     <h2>Your Airbnb files and data</h2>

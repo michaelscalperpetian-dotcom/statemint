@@ -62,3 +62,6 @@ CREATE INDEX IF NOT EXISTS licenses_user ON licenses (user_id);
 -- Google accounts that have had a plan or free trial (scrambled code only), so the 7-day trial is once per Google account.
 CREATE TABLE IF NOT EXISTS trial_uses (code TEXT PRIMARY KEY, used_at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS statements_user ON statements (user_id, created_at);
+-- Per-network API request counts in 10-minute windows (keyed by the daily IP hash; old windows are deleted).
+-- The app also creates this table itself on first use, so existing databases need nothing run by hand.
+CREATE TABLE IF NOT EXISTS rate_hits (bucket TEXT NOT NULL, win INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (bucket, win));

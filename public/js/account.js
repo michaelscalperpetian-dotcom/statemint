@@ -27,6 +27,12 @@ async function flush() {
     // keepalive lets the save finish if the page is closing (browsers allow it for small bodies only)
     const r = await fetch("/api/data", { method: "PUT", headers: { "content-type": "application/json" }, body, keepalive: body.length < 60000 });
     if (r.status === 401) { location.href = signInUrl(); return; }
+    if (r.status === 429) { // too many saves from this network: keep the changes and try again after the wait
+      const wait = Math.min(600, Number(r.headers.get("retry-after")) || 60) * 1000;
+      lastError = "Saving is paused for a few minutes (too many requests). Your changes are kept and will save automatically.";
+      window.dispatchEvent(new CustomEvent("om-sync-error", { detail: lastError }));
+      pending = { ...items, ...pending }; timer = setTimeout(flush, wait); syncing = false; return;
+    }
     if (!r.ok) { const d = await r.json().catch(() => ({})); lastError = d.error || "Couldn't save to your account."; window.dispatchEvent(new CustomEvent("om-sync-error", { detail: lastError })); }
     else { lastError = null; const p = readPending(); for (const k of Object.keys(items)) if (!(k in pending)) delete p[k]; writePending(p); }
   } catch { lastError = "You're offline. Changes are kept in this browser and will be saved when you're back online."; pending = { ...items, ...pending }; timer = setTimeout(flush, 5000); }
