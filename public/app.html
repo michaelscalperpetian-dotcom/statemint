@@ -121,8 +121,8 @@
   </main>
 </div>
 <script type="module">
-import { parseCSV, toTransactions, detectColumns, listings, months, buildStatement, monthLabel, DEFAULT_SETTINGS, SAMPLE_CSV, money, parseMoney, allocateShared, occupiedNights, guestIndex } from "/js/engine.js?v=a224f7b6";
-import { renderStatement } from "/js/view.js?v=02f4aca0";
+import { parseCSV, toTransactions, detectColumns, listings, months, buildStatement, monthLabel, DEFAULT_SETTINGS, SAMPLE_CSV, money, parseMoney, allocateShared, occupiedNights, guestIndex } from "/js/engine.js?v=29f9b8ba";
+import { renderStatement } from "/js/view.js?v=0aaeaf3d";
 import { cursor, magnetic, toast, copy, store, celebrate } from "/js/fx.js?v=08d84acb";
 import { PLANS, limitLabel, billingConfig, startCheckout, openPortal, renewalNote } from "/js/plans.js?v=3444df30";
 import { ensureSession, fetchMe, signOut, deleteAllData } from "/js/account.js?v=82363a13";
@@ -144,7 +144,7 @@ $("company").value = brand.company || ""; $("contact").value = brand.contact || 
 
 /* ---------- reading the file ---------- */
 const MAP_FIELDS = [["date", "Date (payout/transaction)"], ["type", "Type"], ["start", "Check-in / start date"], ["nights", "Nights"], ["guest", "Guest"], ["listing", "Listing"],
-  ["amount", "Amount / payout (after Airbnb fee)"], ["gross", "Gross earnings"], ["serviceFee", "Host service fee"], ["cleaningFee", "Cleaning fee"], ["code", "Confirmation code"]];
+  ["amount", "Amount / payout (after Airbnb fee)"], ["gross", "Gross earnings"], ["serviceFee", "Host service fee"], ["cleaningFee", "Cleaning fee"], ["code", "Confirmation code"], ["end", "Check-out date"], ["currency", "Currency"]];
 const FIELD_LABEL = { ...Object.fromEntries(MAP_FIELDS), end: "Check-out", currency: "Currency", paidOut: "Paid out", taxes: "Occupancy taxes" };
 const sig = header => header.map(x => String(x).trim().toLowerCase()).join("|");
 function showMapper(rows) {
@@ -168,6 +168,8 @@ function loadCSV(text, name, manualMap = null, keepOpts = false) {
   if (!keepOpts) parseOpts = { dateFormat: rawRows.length ? store.get("datefmt:" + sig(rawRows[0]), "") : "", excludeDuplicates: false };
   let rows = rawRows, map = manualMap;
   if (!map && rows.length) { const saved = store.get("colmap:" + sig(rows[0])); if (saved) map = saved; }
+  // column matches saved before Currency could be picked
+  if (map && !map.__noHeader && map.currency == null && rows.length && detectColumns(rows[0]).currency != null) map = { ...map, currency: detectColumns(rows[0]).currency };
   const noHeader = !!(map && map.__noHeader);
   if (noHeader) rows = [Array.from({ length: Math.max(...rawRows.slice(0, 5).map(r => r.length)) }, (_, i) => "Column " + (i + 1)), ...rawRows];
   const clean = map ? Object.fromEntries(Object.entries(map).filter(([k]) => !k.startsWith("__"))) : null;

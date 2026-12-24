@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "directories": {
-    "test": "test"
+    "test": "test && node test/uploads.test.mjs"
   },
   "scripts": {
-    "test": "node test/engine.test.mjs && node test/samples.test.mjs && node test/financial.test.mjs"
+    "test": "node test/engine.test.mjs && node test/samples.test.mjs && node test/financial.test.mjs && node test/uploads.test.mjs"
   },
   "keywords": [],
   "author": "",

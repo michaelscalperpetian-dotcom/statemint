@@ -76,7 +76,7 @@ export function parseDate(v, fmt = "mdy") {
   const s = String(v).trim();
   let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (m) return utcDate(+m[1], +m[2], +m[3]);
-  m = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/);
+  m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);
   if (m) { let y = +m[3]; if (y < 100) y += 2000; return fmt === "dmy" ? utcDate(y, +m[2], +m[1]) : utcDate(y, +m[1], +m[2]); }
   const d = new Date(s); return isNaN(d) ? null : utcDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
 }
@@ -84,7 +84,7 @@ export function parseDate(v, fmt = "mdy") {
 export function detectDateFormat(values) {
   let dmy = false, mdy = false, seen = 0;
   for (const v of values) {
-    const m = String(v || "").trim().match(/^(\d{1,2})[\/.](\d{1,2})[\/.]\d{2,4}/); if (!m) continue; seen++;
+    const m = String(v || "").trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-]\d{2,4}/); if (!m) continue; seen++;
     if (+m[1] > 12) dmy = true; if (+m[2] > 12) mdy = true;
   }
   if (dmy && mdy) return { format: "mdy", status: "conflict" };
@@ -113,6 +113,8 @@ export function toTransactions(rows, map = null, opts = {}) {
   // amounts with 3 decimals are ambiguous (1.234 could be 1,234)
   const moneyCols = ["amount", "gross", "serviceFee", "cleaningFee"].filter(f => map[f] != null);
   if (body.some(r => moneyCols.some(f => /^\s*-?\d{1,3}\.\d{3}\s*$/.test(String(r[map[f]] || ""))))) warnings.push("Some amounts have three decimal places (e.g. 1.234). They were read as decimals; if your file uses dots for thousands, the totals will be wrong.");
+  const symbolCurrency = v => /€/.test(v) ? "EUR" : /£/.test(v) ? "GBP" : "";
+  if (map.currency == null && !body.some(r => moneyCols.some(f => symbolCurrency(String(r[map[f]] || ""))))) warnings.push("No currency column was found, so amounts are shown in US dollars. If your file is in another currency, use \"Fix column matching\" and pick the Currency column.");
   const tx = [], skipped = [], types = {}, seen = new Map(), duplicates = [];
   body.forEach((r, i) => {
     const rowNo = i + (opts.firstRow ?? 2); // spreadsheet row number (row 1 is the header, unless the file has none)
@@ -121,7 +123,8 @@ export function toTransactions(rows, map = null, opts = {}) {
     const amountRaw = get(r, "amount"), grossRaw = get(r, "gross"), paidOutRaw = get(r, "paidOut");
     const amount = map.amount != null ? parseMoney(amountRaw) : 0;
     const gross = map.gross != null ? parseMoney(grossRaw) : 0;
-    const serviceFee = Math.abs(parseMoney(get(r, "serviceFee")));
+    const sign = (gross || amount) < 0 ? -1 : 1; // a reversed line gives the fee back
+    const serviceFee = sign * Math.abs(parseMoney(get(r, "serviceFee")));
     if (/^payout\b/.test(t)) { skipped.push({ row: rowNo, reason: "Bank transfer (payout) row: the money is already counted in the reservation rows", type }); return; }
     if (!amount && !gross && !serviceFee) { skipped.push({ row: rowNo, reason: String(paidOutRaw || "").trim() ? "Bank transfer row (only a Paid out amount)" : "No amount on this row", type }); return; }
     const sig = r.map(x => String(x).trim()).join("\u0001");
@@ -142,13 +145,13 @@ export function toTransactions(rows, map = null, opts = {}) {
       type: type || (isReservation ? "Reservation" : "Adjustment"),
       date: parseDate(get(r, "date"), df.format), start: parseDate(get(r, "start"), df.format), end: parseDate(get(r, "end"), df.format),
       nights, code, guest: String(get(r, "guest") || "").trim(), listing: String(get(r, "listing") || "").trim() || "Listing",
-      currency: String(get(r, "currency") || "").trim().toUpperCase() || "USD",
+      currency: String(get(r, "currency") || "").trim().toUpperCase() || symbolCurrency(String(amountRaw || grossRaw || "")) || "USD",
       // payout = what Airbnb pays the host for this line after its host fee
       payout: map.amount != null ? amount : gross - serviceFee,
       gross: map.gross != null ? gross : amount + serviceFee,
       serviceFee, cleaningFee, taxes: parseMoney(get(r, "taxes")),
       // a discount column, when the file has one, is informational: Airbnb's gross is already after discounts
-      discount: map.discount != null && String(get(r, "discount") || "").trim() !== "" ? Math.abs(parseMoney(get(r, "discount"))) : null,
+      discount: map.discount != null && String(get(r, "discount") || "").trim() !== "" ? sign * Math.abs(parseMoney(get(r, "discount"))) : null,
     });
   });
   if (duplicates.length && !opts.excludeDuplicates) warnings.push(`${duplicates.length} row${duplicates.length === 1 ? " is an exact duplicate" : "s are exact duplicates"} of another row and ${duplicates.length === 1 ? "is" : "are"} counted twice. This usually happens when two exports are combined.`);
@@ -157,6 +160,28 @@ export function toTransactions(rows, map = null, opts = {}) {
   if (!tx.length) warnings.push("No reservations found in this file.");
   return { transactions: tx, map, warnings, notices, dateFormat: df, audit: { rows: body.length, skipped, duplicates, types } };
 }
+
+// One entry per booking. Airbnb can list a booking on several rows (split payouts, reversals, corrections):
+// its stay and nights count once, and not at all if it was fully reversed. Returns the row that stands for each booking.
+export function bookings(tx) {
+  const groups = new Map();
+  tx.forEach((t, i) => {
+    if (t.kind !== "reservation") return;
+    const key = t.code ? [t.code, t.listing, ymd(t.start instanceof Date ? t.start : null)].join("|") : "row" + i;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(t);
+  });
+  const value = t => t.gross || t.payout || 0;
+  return [...groups.values()].flatMap(rows => {
+    const live = rows.filter(t => value(t) >= 0), reversed = rows.filter(t => value(t) < 0);
+    if (!reversed.length) return [live.reduce((a, t) => t.nights > a.nights ? t : a)];
+    if (Math.abs(rows.reduce((a, t) => a + value(t), 0)) < 0.005) return [];
+    for (const n of reversed) { const i = live.findIndex(t => Math.abs(value(t) + value(n)) < 0.005); if (i >= 0) live.splice(i, 1); }
+    return live.length ? [live.reduce((a, t) => t.nights > a.nights ? t : a)] : [];
+  });
+}
+// Nights are shown on one row per booking, so table rows add up to the total.
+const shownNights = (t, counted) => t.kind === "reservation" && !counted.has(t) ? 0 : t.nights;
 
 export function listings(tx) { return [...new Set(tx.map(t => t.listing))].sort(); }
 export function months(tx, by = "checkin") {
@@ -213,7 +238,7 @@ export function buildStatement(tx, { listing, month, settings = {}, expenses = [
   const taxRows = rows.filter(t => t.tax);
   if (taxRows.length) warnings.push(`This month includes ${taxRows.length} occupancy tax (Pass Through TOT) line${taxRows.length === 1 ? "" : "s"} totalling ${r2(taxRows.reduce((a, t) => a + t.payout, 0)).toFixed(2)}. No commission is charged on tax. It's included in the payout because Airbnb paid it to you; it still has to be paid to the tax authority.`);
   const sum = f => r2(rows.reduce((a, t) => a + (t[f] || 0), 0));
-  const res = rows.filter(t => t.kind === "reservation");
+  const res = bookings(rows), counted = new Set(res);
   const nights = res.reduce((a, t) => a + t.nights, 0);
   const grossRevenue = sum("gross"), airbnbFees = sum("serviceFee"), cleaning = sum("cleaningFee"), payout = sum("payout");
   const commission = sum("commission");
@@ -247,16 +272,16 @@ export function buildStatement(tx, { listing, month, settings = {}, expenses = [
   if (ownerNet < 0) warnings.push(own ? "Net earnings are negative this month: expenses are larger than the payout." : "Owner net is negative this month: costs and commission are larger than the payout.");
   // occupancy counts every night of the month that is booked, whichever month the stay is attributed to
   let occupancy = null;
-  if (month) { const days = daysInMonth(month); const occ = tx.filter(t => (!listing || t.listing === listing) && t.kind === "reservation").reduce((a, t) => a + nightsInMonth(t.start, t.nights, month), 0); occupancy = Math.min(1, occ / days); }
+  if (month) { const days = daysInMonth(month); const occ = bookings(tx.filter(t => !listing || t.listing === listing)).reduce((a, t) => a + nightsInMonth(t.start, t.nights, month), 0); occupancy = Math.min(1, occ / days); }
   return {
     listing, month, settings: s, currency: rows[0]?.currency || "USD",
-    lines: rows.map(t => ({ kind: t.kind, type: t.type, code: t.code, guest: t.guest, start: ymd(t.start), end: ymd(t.end), date: ymd(t.date), nights: t.nights,
+    lines: rows.map(t => ({ kind: t.kind, type: t.type, code: t.code, guest: t.guest, start: ymd(t.start), end: ymd(t.end), date: ymd(t.date), nights: shownNights(t, counted),
       gross: r2(t.gross), serviceFee: r2(t.serviceFee), cleaningFee: r2(t.cleaningFee), payout: r2(t.payout), commissionBase: t.commissionBase, commission: t.commission, row: t.row, currency: t.currency,
       discountType: t.discountType || "", discountPct: t.discountPct || 0, discount: t.discount == null ? null : r2(t.discount), discountSource: t.discountSource || "" })),
     warnings,
     // Every stay with at least one night in this month, including stays that began last month or run into next month.
     // Money stays on the month the stay is attributed to; this list only drives the calendar.
-    stays: month ? tx.filter(t => (!listing || t.listing === listing) && t.kind === "reservation" && t.start && nightsInMonth(t.start, t.nights, month) > 0)
+    stays: month ? bookings(tx.filter(t => !listing || t.listing === listing)).filter(t => t.start && nightsInMonth(t.start, t.nights, month) > 0)
       .sort((a, b) => a.start - b.start)
       .map(t => ({ guest: t.guest, code: t.code, start: ymd(t.start), nights: t.nights, nightsHere: nightsInMonth(t.start, t.nights, month),
         fromPrevious: monthKey(t.start) < month, continues: monthKey(new Date(t.start.getTime() + (t.nights - 1) * DAY)) > month })) : [],
@@ -303,7 +328,7 @@ export function allocateShared(amount, units, method = "equal", weights = {}) {
 // Nights each property is occupied in a month (for "split by nights booked").
 export function occupiedNights(tx, month) {
   const out = {};
-  for (const t of tx) if (t.kind === "reservation" && t.start) out[t.listing] = (out[t.listing] || 0) + nightsInMonth(t.start, t.nights, month);
+  for (const t of bookings(tx)) if (t.start) out[t.listing] = (out[t.listing] || 0) + nightsInMonth(t.start, t.nights, month);
   return out;
 }
 
@@ -319,11 +344,11 @@ export function guestIndex(tx, listing = null) {
     map.get(key).lines.push(t);
   }
   return [...map.values()].map(g => {
-    const res = g.lines.filter(t => t.kind === "reservation");
+    const res = bookings(g.lines), counted = new Set(res);
     const sum = f => r2(g.lines.reduce((a, t) => a + (t[f] || 0), 0));
     g.lines.sort((a, b) => (a.start || a.date) - (b.start || b.date));
     return { name: g.name, stays: res.length, nights: res.reduce((a, t) => a + t.nights, 0), gross: sum("gross"), serviceFee: sum("serviceFee"), cleaningFee: sum("cleaningFee"), payout: sum("payout"),
-      listings: [...new Set(g.lines.map(t => t.listing))], currency: g.lines[0]?.currency || "USD", lines: g.lines };
+      listings: [...new Set(g.lines.map(t => t.listing))], currency: g.lines[0]?.currency || "USD", lines: g.lines.map(t => ({ ...t, nights: shownNights(t, counted) })) };
   }).sort((a, b) => b.payout - a.payout || a.name.localeCompare(b.name));
 }
 

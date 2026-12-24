@@ -137,7 +137,7 @@ export function renderStatement(root, data, opts = {}) {
   };
   st.lines.forEach(l => {
     const cells = [l.kind === "adjustment" ? `${l.type}${l.guest ? " · " + l.guest : ""}` : (l.guest || l.code) + (l.discountType ? ` · ${l.discountType === "monthly" ? "Monthly" : "Weekly"} −${l.discountPct}%` : ""), short(l.start || l.date), l.nights || "",
-      money(l.gross, cur), l.serviceFee ? "−" + money(l.serviceFee, cur) : "", l.cleaningFee ? money(l.cleaningFee, cur) : "", money(l.payout, cur)];
+      money(l.gross, cur), l.serviceFee ? (l.serviceFee < 0 ? "+" : "−") + money(Math.abs(l.serviceFee), cur) : "", l.cleaningFee ? money(l.cleaningFee, cur) : "", money(l.payout, cur)];
     if (!own) cells.push(money(l.commission, cur));
     if (showExp) cells.push("");
     addRow(cells, l.kind === "adjustment" ? "adj" : "");
@@ -152,7 +152,7 @@ export function renderStatement(root, data, opts = {}) {
   });
   tbl.appendChild(tb);
   const tf = h("tfoot"); const fr = h("tr");
-  const totals = ["Total", "", String(T.nights), money(T.grossRevenue, cur), "−" + money(T.airbnbFees, cur), money(T.cleaning, cur), money(T.payout, cur)];
+  const totals = ["Total", "", String(T.nights), money(T.grossRevenue, cur), (T.airbnbFees < 0 ? "+" : "−") + money(Math.abs(T.airbnbFees), cur), money(T.cleaning, cur), money(T.payout, cur)];
   if (!own) totals.push(money(T.commission, cur));
   if (showExp) totals.push(expCell(T.expensesTotal));
   totals.forEach((v, i) => fr.appendChild(h("td", (i > 2 ? "r " : "") + "num", v)));
@@ -161,7 +161,7 @@ export function renderStatement(root, data, opts = {}) {
   // settlement summary
   const sSec = h("section", "st-sec"); sSec.appendChild(h("h3", "", "Summary"));
   const rows = h("div", "summary-rows");
-  const row = (k, v, minus, cls = "") => { const r = h("div", "row " + cls); r.append(h("span", "", k), h("span", "num" + (minus ? " minus" : ""), (minus ? "−" : "") + money(v, cur))); rows.appendChild(r); };
+  const row = (k, v, minus, cls = "") => { const r = h("div", "row " + cls); r.append(h("span", "", k), h("span", "num" + (minus ? " minus" : ""), (minus ? (v < 0 ? "+" : "−") : "") + money(minus ? Math.abs(v) : v, cur))); rows.appendChild(r); };
   row("Airbnb payout for these stays", T.payout);
   if (!own) row(`Host commission (${s.commissionPct}% of ${s.commissionBase === "gross" ? "gross" : s.commissionBase === "payout_ex_cleaning" ? "payout excl. cleaning" : "payout"})`, T.commission, true);
   if (T.cleaningToCohost) row("Cleaning fees kept by host", T.cleaningToCohost, true);
