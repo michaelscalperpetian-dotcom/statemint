@@ -696,9 +696,16 @@ function renderAudit() {
 }
 
 /* ---------- file, sample, listing/month ---------- */
+// On one-column (phone) layouts the statement is far below the form, so bring it into view after a pick.
+function showResult() {
+  if (!matchMedia("(max-width: 999px)").matches || !parsed.transactions.length) return;
+  $("out").style.scrollMarginTop = "76px"; // clear the sticky header
+  $("out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+function loadSample() { loadCSV(SAMPLE_CSV, "sample-airbnb.csv"); showResult(); }
 function openFile(f) {
   if (f.size > 20 * 1024 * 1024) { toast("That file is over 20 MB. Export a shorter date range from Airbnb."); return; }
-  const r = new FileReader(); r.onload = () => loadCSV(String(r.result), f.name); r.onerror = () => toast("Couldn't read that file."); r.readAsText(f);
+  const r = new FileReader(); r.onload = () => { loadCSV(String(r.result), f.name); showResult(); }; r.onerror = () => toast("Couldn't read that file."); r.readAsText(f);
 }
 $("file").removeEventListener("change", keepEarlyFile);
 $("file").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; earlyFile = null; openFile(f); e.target.value = ""; });
@@ -706,7 +713,7 @@ const drop = $("drop");
 ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("over")));
 $("sample").removeEventListener("click", keepEarlySample);
-$("sample").onclick = () => { earlyFile = null; loadCSV(SAMPLE_CSV, "sample-airbnb.csv"); };
+$("sample").onclick = () => { earlyFile = null; loadSample(); };
 $("listing").onchange = () => { refreshListingLabels(); refreshMonths(); loadSettingsUI(); renderExpenses(); loadNote(); firstRender = true; update(); };
 $("month").onchange = () => { loadSettingsUI(); renderExpenses(); loadNote(); firstRender = true; update(); };
 
@@ -890,7 +897,7 @@ $("applyMap").onclick = () => {
 new IntersectionObserver(es => es.forEach(e => $("jump").classList.toggle("hide", e.isIntersecting)), { threshold: 0.05 }).observe($("out"));
 renderLinks(); renderPlan();
 const last = store.get("lastCSV"); if (last && last.text) loadCSV(last.text, last.name);
-if (earlyFile === "sample") { earlyFile = null; loadCSV(SAMPLE_CSV, "sample-airbnb.csv"); } // sample clicked before the page was ready
+if (earlyFile === "sample") { earlyFile = null; loadSample(); } // sample clicked before the page was ready
 else if (earlyFile) { const f = earlyFile; earlyFile = null; $("file").value = ""; openFile(f); } // picked before the page was ready
 billingConfig().then(c => { billing = c; renderPlan(); if (current && isLocked(current.listing)) renderLocked(current.listing); });
 // coming back from Stripe with the Back button restores the page from cache: reset any "Opening…" buttons

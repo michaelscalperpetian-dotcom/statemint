@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;font-weight:200 800;src:url(bricolage-grotesque-latin-536d62.woff2)}
+@font-face{font-family:I;font-weight:100 900;src:url(inter-latin-bc0577.woff2)}
+:root{--ink:#0d1c17;--deep:#0b5d4b;--mint:#2fd3a0;--mint2:#b9f3dd;--gold:#f5c451;--bg:#f3f6f1}
+*{box-sizing:border-box}body{margin:0}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:I;color:var(--ink);padding:96px 88px}
+.dark{background:radial-gradient(900px 700px at 85% 0%,#1d5e47 0%,transparent 60%),#0c1a15;color:#fff}
+.light{background:radial-gradient(800px 600px at 100% 0%,#d8f6ea 0%,transparent 60%),var(--bg)}
+.brand{display:flex;align-items:center;gap:18px;font-family:B;font-weight:800;font-size:40px;letter-spacing:-.04em}
+.brand img{width:64px;height:64px;border-radius:16px}
+h1{font-family:B;font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:104px;margin:70px 0 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8ff5d1,#2fd3a0 55%,#f5c451);-webkit-background-clip:text;color:transparent}
+.light h1 em{background:none;color:var(--deep)}
+.sub{font-size:38px;line-height:1.35;margin-top:34px;opacity:.82;max-width:860px}
+.foot{position:absolute;left:88px;right:88px;bottom:80px;display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:600}
+.pill{background:var(--mint);color:var(--ink);border-radius:999px;padding:20px 34px;font-family:B;font-weight:800;font-size:34px;letter-spacing:-.02em}
+.card{background:#fff;color:var(--ink);border-radius:36px;padding:48px 52px;box-shadow:0 40px 100px rgba(0,0,0,.35)}
+.card .m{font-size:26px;letter-spacing:.14em;font-weight:700;color:#5c6b65}
+.card .t{font-family:B;font-weight:800;font-size:54px;letter-spacing:-.04em;margin:6px 0 22px}
+.row{display:flex;justify-content:space-between;font-size:34px;padding:20px 0;border-bottom:2px solid rgba(13,28,23,.08)}
+.row b{font-variant-numeric:tabular-nums;font-weight:600}
+.net{margin-top:26px;background:#0c1a15;color:#fff;border-radius:24px;padding:26px 32px}
+.net span{font-size:28px;opacity:.75}.net div{font-family:B;font-weight:800;font-size:76px;color:#8ff5d1;letter-spacing:-.03em}
+.tag{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.12em;color:#5c6b65;background:#eef3ef;border-radius:999px;padding:10px 20px;margin-bottom:18px}
+.steps{margin-top:70px;display:grid;gap:30px}
+.step{display:flex;gap:34px;align-items:center;background:#fff;border-radius:30px;padding:38px 42px;box-shadow:0 14px 40px rgba(13,28,23,.08)}
+.step i{flex:none;width:96px;height:96px;border-radius:28px;background:var(--deep);color:var(--mint);font-style:normal;font-family:B;font-weight:800;font-size:54px;display:grid;place-items:center}
+.step b{display:block;font-family:B;font-weight:800;font-size:44px;letter-spacing:-.03em}.step span{font-size:31px;color:#3f524b;line-height:1.35}
+.list{margin-top:60px;display:grid;gap:22px}
+.li{display:flex;gap:26px;align-items:flex-start;font-size:37px;line-height:1.3}
+.li:before{content:"";flex:none;width:44px;height:44px;margin-top:2px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b5d4b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat}
+.plans{margin-top:64px;display:grid;gap:26px}
+.plan{color:var(--ink);display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:30px;padding:40px 46px;box-shadow:0 14px 40px rgba(13,28,23,.08)}
+.plan.hi{background:var(--deep);color:#fff}
+.plan b{font-family:B;font-weight:800;font-size:52px;letter-spacing:-.03em}.plan small{display:block;font-size:30px;opacity:.75;margin-top:4px}
+.plan .p{font-family:B;font-weight:800;font-size:58px;letter-spacing:-.03em;text-align:right}.plan .p small{font-family:I;font-weight:500;display:inline;font-size:30px}
+.sheet{margin-top:60px;background:#fff;border-radius:28px;box-shadow:0 14px 40px rgba(13,28,23,.08);overflow:hidden;font-size:27px}
+.sheet div{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;border-bottom:2px solid #e8ede9}
+.sheet div span{padding:16px 18px;border-right:2px solid #e8ede9;white-space:nowrap;overflow:hidden}
+.sheet div:first-child{background:#eef3ef;font-weight:700}
+.x{color:#c0392b;font-weight:700}
+
+h1.s{font-size:88px;margin-top:56px}
+.note{font-size:31px;line-height:1.4;margin-top:34px;opacity:.82}
+.badge{display:inline-block;margin-top:30px;font-size:24px;font-weight:700;letter-spacing:.12em;border-radius:999px;padding:10px 20px;background:#e3ece6;color:#465650}
+.dark .badge{background:rgba(255,255,255,.14);color:#d5e6de}
+.box{background:#fff;color:var(--ink);border-radius:30px;box-shadow:0 14px 40px rgba(13,28,23,.08)}
+.dark .box{box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.num{font-variant-numeric:tabular-nums}
+/* 9 */
+.two{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.two .box{padding:28px 30px}
+#p9 h1.s{margin-top:44px}#p9 .note{margin-top:24px;font-size:29px}
+.two h3,.three h3{font-family:B;font-weight:800;letter-spacing:-.035em;margin:0;font-size:40px}
+.two .row{font-size:27px;padding:18px 0}
+.two .net{padding:22px 24px;margin-top:22px}.two .net div{font-size:58px}
+.keep{font-size:27px;font-weight:600;color:var(--deep);margin-top:20px}
+/* 10 */
+.booking{margin-top:26px;padding:30px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.booking small{display:block;font-size:23px;color:#5c6b65}.booking b{font-family:B;font-weight:800;font-size:40px;letter-spacing:-.02em}
+.three{margin-top:26px;display:grid;gap:20px}
+.three .box{padding:28px 40px;display:flex;justify-content:space-between;align-items:center}
+.three span{display:block;font-size:28px;color:#5c6b65;margin-top:6px}
+.three .v{font-family:B;font-weight:800;font-size:66px;letter-spacing:-.03em;color:var(--deep)}
+/* 11 */
+.bill{margin:26px auto 0;width:520px;padding:30px;text-align:center}
+.bill small{display:block;font-size:28px;color:#5c6b65}.bill b{font-family:B;font-weight:800;font-size:76px;letter-spacing:-.03em}
+.arrows{display:block;margin:0 auto}
+.homes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.homes .box{padding:30px;text-align:center}
+.homes h3{font-family:B;font-weight:800;font-size:38px;letter-spacing:-.03em;margin:0}
+.homes span{display:block;font-size:27px;color:#5c6b65;margin-top:8px}
+.homes .v{font-family:B;font-weight:800;font-size:66px;color:var(--deep);margin-top:14px}
+.seg{display:flex;gap:14px;justify-content:center;margin-top:28px}
+.seg i{font-style:normal;font-size:27px;font-weight:600;padding:16px 26px;border-radius:999px;border:2px solid rgba(13,28,23,.15)}
+.seg i.on{background:var(--deep);border-color:var(--deep);color:#fff}
+/* 12 */
+.eq{margin-top:28px;display:grid;justify-items:stretch;gap:0}
+.eq .box{padding:28px 44px;display:flex;justify-content:space-between;align-items:center}
+.eq b{font-family:B;font-weight:800;font-size:40px;letter-spacing:-.03em;display:block}
+.eq span{font-size:27px;color:#5c6b65;display:block;margin-top:6px}
+.eq .v{font-family:B;font-weight:800;font-size:68px;letter-spacing:-.03em;white-space:nowrap}
+.eq .op{font-family:B;font-weight:800;font-size:60px;text-align:center;color:#8ff5d1;line-height:1.15}
+.eq .res{background:var(--mint)}.eq .res span{color:var(--ink)}
+/* 13 */
+.lab{font-size:24px;font-weight:700;letter-spacing:.12em;color:#5c6b65;margin:18px 0 10px}
+.csv{font-size:23px;overflow:hidden}
+.csv div{display:grid;grid-template-columns:70px 1.35fr 1.7fr 1.1fr 1.1fr 1.1fr;border-bottom:2px solid #e8ede9}
+.csv div:last-child{border:0}.csv span{padding:11px 14px;white-space:nowrap}
+.csv .hd{background:#eef3ef;font-weight:700}.csv .hit{background:#d3f7ea;font-weight:700}
+.link{height:48px;position:relative}
+.link:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:6px solid var(--deep)}
+.link:after,.link i{content:"";position:absolute;left:calc(50% - 10px);width:26px;height:26px;border-radius:50%;background:var(--mint);border:5px solid var(--deep)}
+.link:after{box-sizing:border-box}.link i{top:-14px}.link:after{bottom:-14px}
+.trail{padding:20px 40px 22px;border:5px solid var(--deep)}
+.trail h3{font-family:B;font-weight:800;font-size:40px;letter-spacing:-.03em;margin:0 0 14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
+.grid4 small{display:block;font-size:22px;color:#5c6b65}.grid4 b{font-size:31px;font-weight:700}
+.skip{margin-top:16px;padding:18px 34px;font-size:24px;line-height:1.4}
+/* 14 */
+.month{margin-top:22px;padding:24px 28px 28px}
+.month h3{font-family:B;font-weight:800;font-size:40px;letter-spacing:-.03em;margin:0 0 14px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:27px;color:#5c6b65}
+.days span{padding:6px 0}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);height:70px;margin-top:6px}
+.bar{background:var(--mint);color:var(--ink);font-weight:700;font-size:28px;display:flex;align-items:center;padding:0 20px;white-space:nowrap}
+.dark .seg i{border-color:rgba(255,255,255,.3);color:#fff}.dark .seg i.on{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.by{display:flex;gap:22px;align-items:center;justify-content:center;margin-top:28px;font-size:28px;font-weight:600}.by .seg{margin:0}
+/* 15 */
+table{width:100%;border-collapse:collapse;font-size:25px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5.5px 14px;border-bottom:2px solid #e8ede9}
+th:first-child,td:first-child{text-align:left;padding-left:30px}th:last-child,td:last-child{padding-right:30px}
+th{background:#eef3ef;font-size:22px}
+#p15 h1.s{font-size:76px;margin-top:40px}#p15 .yr{margin-top:18px}#p13 h1.s{font-size:76px;margin-top:40px}#p13 .badge{margin-top:18px}
+tfoot td{background:var(--deep);color:#fff;font-weight:800;border:0;padding-top:18px;padding-bottom:18px}
+.yr{margin-top:22px;overflow:hidden}
+.cats{margin-top:18px;padding:20px 30px;font-size:25px;display:flex;justify-content:space-between}
+.cats b{font-variant-numeric:tabular-nums}
+</style></head><body>
+
+<section class="post light" id="p9">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 class="s">Who keeps the<br><em>cleaning fee</em>?</h1>
+ <div class="badge">SAMPLE NUMBERS</div>
+ <div class="two"><div class="box"><h3>Cleaning → owner</h3><div class="row"><span>Airbnb payout</span><b>$2,575.00</b></div><div class="row"><span>Your commission</span><b>−$515.00</b></div><div class="row"><span>Cleaning to you</span><b>$0.00</b></div><div class="net"><span>Owner net</span><div>$2,060.00</div></div><div class="keep">You earn $515.00</div></div><div class="box"><h3>Cleaning → you</h3><div class="row"><span>Airbnb payout</span><b>$2,575.00</b></div><div class="row"><span>Your commission</span><b>−$515.00</b></div><div class="row"><span>Cleaning to you</span><b>−$350.00</b></div><div class="net"><span>Owner net</span><div>$1,710.00</div></div><div class="keep">You earn $865.00</div></div></div>
+ <div class="note">Same month, $350 in cleaning fees, 20% commission on payout. The choice is saved for each property.</div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+
+<section class="post dark" id="p10">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 class="s">20% commission.<br><em>20% of what?</em></h1>
+ <div class="badge">SAMPLE NUMBERS</div>
+ <div class="box booking num"><div><small>Gross booking</small><b>$1,000</b></div><div><small>Airbnb fee</small><b>−$150</b></div><div><small>Payout</small><b>$850</b></div><div><small>Cleaning fee</small><b>$100</b></div></div>
+ <div class="three"><div class="box"><div><h3>Payout</h3><span>20% × $850</span></div><div class="v">$170</div></div><div class="box"><div><h3>Payout minus cleaning</h3><span>20% × ($850 − $100)</span></div><div class="v">$150</div></div><div class="box"><div><h3>Gross booking</h3><span>20% × $1,000</span></div><div class="v">$200</div></div></div>
+ <div class="foot"><span>Pick the one your deal uses.</span><span class="pill">mintstatements.com</span></div>
+</section>
+
+<section class="post light" id="p11">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 class="s">One bill, <em>two homes</em></h1>
+ <div class="badge">SAMPLE NUMBERS</div>
+ <div class="box bill"><small>Internet bill</small><b>$90.00</b></div>
+ <svg class="arrows" width="904" height="100" viewBox="0 0 904 100" fill="none" stroke="#0b5d4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M392 8 C392 58 220 30 220 88M202 70l18 20 18-20M512 8 C512 58 684 30 684 88M666 70l18 20 18-20"/></svg>
+ <div class="homes"><div class="box"><h3>Lakeview Cabin</h3><span>17 nights · 56.7%</span><div class="v">$51.00</div></div><div class="box"><h3>Downtown Loft</h3><span>13 nights · 43.3%</span><div class="v">$39.00</div></div></div>
+ <div class="seg"><i>Equally</i><i class="on">By nights booked</i><i>Custom %</i></div>
+ <div class="note" style="text-align:center;font-size:27px">Splitting between homes needs more than one property on your plan.</div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+
+<section class="post dark" id="p12">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 class="s">Airbnb already<br><em>paid you part?</em></h1>
+ <div class="badge">SAMPLE NUMBERS</div>
+ <div class="eq"><div class="box "><div><b>Your share by the deal</b><span>$515 commission + $350 cleaning</span></div><div class="v num">$865.00</div></div><div class="op">−</div><div class="box "><div><b>Already paid to you</b><span>By Airbnb, this month</span></div><div class="v num">$515.00</div></div><div class="op">=</div><div class="box res"><div><b>Left to settle</b><span>Owner pays you</span></div><div class="v num">$350.00</div></div></div>
+ <div class="foot"><span>Works with split payouts.</span><span class="pill">mintstatements.com</span></div>
+</section>
+
+<section class="post light" id="p13">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 class="s">Where did <em>this number</em> come from?</h1>
+ <div class="badge">SAMPLE NUMBERS</div>
+ <div class="lab">YOUR CSV FILE</div>
+ <div class="box csv num"><div class="hd"><span>Row</span><span>Type</span><span>Guest</span><span>Amount</span><span>Service fee</span><span>Gross</span></div><div class=""><span>2</span><span>Payout</span><span></span><span></span><span></span><span></span></div><div class=""><span>3</span><span>Reservation</span><span>Jordan Lee</span><span>1,182.60</span><span>217.40</span><span>1,400.00</span></div><div class="hit"><span>4</span><span>Reservation</span><span>Maria Gonzalez</span><span>1,520.40</span><span>279.60</span><span>1,800.00</span></div></div>
+ <div class="link"><i></i></div>
+ <div class="box trail num"><h3>Audit trail · Row 4</h3><div class="grid4"><div><small>Guest</small><b>Maria G.</b></div><div><small>Check-in</small><b>Oct 8</b></div><div><small>Gross</small><b>$1,800.00</b></div><div><small>Airbnb fee</small><b>$279.60</b></div><div><small>Cleaning</small><b>$120.00</b></div><div><small>Payout</small><b>$1,520.40</b></div><div><small>Base</small><b>$1,520.40</b></div><div><small>Commission 20%</small><b>$304.08</b></div></div></div>
+ <div class="box skip"><b>Skipped · Row 2:</b> bank transfer (payout) row. The money is already counted in the reservation rows.</div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+
+<section class="post dark" id="p14">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 class="s">One stay, <em>two months</em></h1>
+ <div class="badge">SAMPLE NUMBERS</div>
+ <div style="font-size:31px;margin-top:22px;opacity:.85">Sam checks in Oct 30 for 4 nights and checks out Nov 3.</div>
+ <div class="box month"><h3>October 2026</h3><div class="days"><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div><div class="bars"><div class="bar" style="grid-column:6 / 8;border-radius:16px 0 0 16px;margin-right:-28px">Sam →</div></div></div>
+ <div class="box month"><h3>November 2026</h3><div class="days"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="bars"><div class="bar" style="grid-column:1 / 3;border-radius:0 16px 16px 0;margin-left:-28px;padding-left:48px">← Sam</div></div></div>
+ <div class="by"><span>Group money by</span><div class="seg"><i class="on">Check-in date</i><i>Payout date</i></div></div>
+ <div class="note" style="text-align:center;font-size:26px;margin-top:20px">2 nights in each month. Grouped by check-in: October’s money.</div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+
+<section class="post light" id="p15">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 class="s">The whole year,<br><em>month by month</em></h1>
+ <div class="badge" style="margin-top:22px">SAMPLE NUMBERS</div>
+ <div class="box yr"><table><thead><tr><th>2026</th><th>Payout</th><th>Commission</th><th>Cleaning</th><th>Expenses</th><th>Owner net</th></tr></thead><tbody><tr><td>Jan</td><td>$1,800.00</td><td>$360.00</td><td>$350.00</td><td>$0.00</td><td>$1,090.00</td></tr><tr><td>Feb</td><td>$1,650.00</td><td>$330.00</td><td>$360.00</td><td>$45.00</td><td>$915.00</td></tr><tr><td>Mar</td><td>$2,100.00</td><td>$420.00</td><td>$480.00</td><td>$0.00</td><td>$1,200.00</td></tr><tr><td>Apr</td><td>$1,950.00</td><td>$390.00</td><td>$360.00</td><td>$120.00</td><td>$1,080.00</td></tr><tr><td>May</td><td>$2,400.00</td><td>$480.00</td><td>$480.00</td><td>$0.00</td><td>$1,440.00</td></tr><tr><td>Jun</td><td>$3,150.00</td><td>$630.00</td><td>$600.00</td><td>$85.00</td><td>$1,835.00</td></tr><tr><td>Jul</td><td>$3,600.00</td><td>$720.00</td><td>$720.00</td><td>$0.00</td><td>$2,160.00</td></tr><tr><td>Aug</td><td>$3,350.00</td><td>$670.00</td><td>$600.00</td><td>$210.00</td><td>$1,870.00</td></tr><tr><td>Sep</td><td>$2,250.00</td><td>$450.00</td><td>$480.00</td><td>$0.00</td><td>$1,320.00</td></tr><tr><td>Oct</td><td>$2,575.00</td><td>$515.00</td><td>$350.00</td><td>$0.00</td><td>$1,710.00</td></tr><tr><td>Nov</td><td>$1,900.00</td><td>$380.00</td><td>$360.00</td><td>$60.00</td><td>$1,100.00</td></tr><tr><td>Dec</td><td>$2,700.00</td><td>$540.00</td><td>$480.00</td><td>$0.00</td><td>$1,680.00</td></tr></tbody><tfoot><tr><td>Total</td><td>$29,425.00</td><td>$5,885.00</td><td>$5,620.00</td><td>$520.00</td><td>$17,400.00</td></tr></tfoot></table></div>
+ <div class="box cats"><span>Supplies <b>$190.00</b></span><span>Repairs <b>$210.00</b></span><span>Cleaning &amp; maintenance <b>$120.00</b></span></div>
+ <div class="foot"><span>Not a tax form.</span><span class="pill">mintstatements.com</span></div>
+</section>
+
+<section class="post dark" id="p16">
+ <div class="brand"><img src="icon.svg">Mint Statements</div>
+ <h1 style="font-size:168px;margin-top:150px;line-height:.95">Break my <em>statement tool.</em></h1>
+ <div class="sub" style="margin-top:60px">It has only been tested on sample files. <br>Co-hosts: try one real month<br>on one property, free.</div>
+ <div class="sub" style="font-weight:700;opacity:1;color:#8ff5d1">Then tell me what doesn't match your records.</div>
+ <div class="foot"><span>mintstatements.com</span><span class="pill">Try it free</span></div>
+</section>
+</body></html>

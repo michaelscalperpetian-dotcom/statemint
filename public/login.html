@@ -13,6 +13,7 @@
   <a class="logo" href="/"><i></i>Mint Statements</a>
   <h1 id="title">Sign in to Mint Statements</h1>
   <p class="auth-lede" id="lede">Make owner statements and earnings reports for your Airbnb properties. Your files, settings and statements are saved to your account so they're on every device.</p>
+  <p class="help" id="free"><b>Free for 1 property, no card.</b> You can try sample data right after signing in.</p>
   <a class="btn btn-google" id="google" href="/api/auth/login"><span>Continue with Google</span></a>
   <p class="help" id="note">We only get your email address from Google. New here? Continuing creates your free account. By continuing you agree to the <a href="/terms">Terms</a> and confirm you've read the <a href="/privacy">Privacy policy</a>.</p>
   <p class="help"><a href="/">← Back to the homepage</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a></p>
@@ -25,6 +26,7 @@ const next = params.get("next") || "/dashboard";
 const safe = /^\/(?!\/)[\w\-./?=&%#]*$/.test(next) && !next.startsWith("/api/") ? next : "/dashboard";
 document.getElementById("google").href = "/api/auth/login?next=" + encodeURIComponent(safe);
 if (safe.startsWith("/s/")) {
+  document.getElementById("free").hidden = true; // owners opening a shared link aren't signing up for a plan
   document.getElementById("title").textContent = "Sign in to view your statement";
   document.getElementById("lede").textContent = "Your host shared an owner statement with you. Sign in with the Google account for the email address they sent it to.";
 }

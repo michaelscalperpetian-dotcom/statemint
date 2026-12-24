@@ -210,5 +210,18 @@ ok("a CSV picked before the page has finished loading is still opened");
   await sp.click("#sample");
   await sp.waitForSelector("#view .st", { timeout: 15000 }); await slowCtx.close(); }
 ok("'Try with sample data' clicked before the page has finished loading still loads the sample");
+// Phone: the statement is scrolled into view after trying the sample; desktop stays put.
+for (const [w, scrolls] of [[390, true], [1360, false]]) {
+  const c = await browser.newContext({ viewport: { width: w, height: 844 } }); await signIn(c, BASE, uniqueEmail("scroll" + w)); const sp = await c.newPage();
+  await sp.goto(BASE + "/app"); await sp.click("#sample"); await sp.waitForSelector("#view .st");
+  if (scrolls) await sp.waitForFunction(() => { const t = document.getElementById("out").getBoundingClientRect().top; return t >= 0 && t < 200; }, null, { timeout: 5000 });
+  else { await sp.waitForTimeout(800); assert.equal(await sp.evaluate(() => scrollY), 0); }
+  await c.close(); }
+ok("on a phone the statement scrolls into view after 'Try with sample data'; on desktop the page stays put");
+// The sign-in page says the free plan exists, except to an owner opening a shared statement.
+{ const c = await browser.newContext(); const sp = await c.newPage();
+  await sp.goto(BASE + "/login"); assert.ok(await sp.locator("#free").isVisible());
+  await sp.goto(BASE + "/login?next=/s/abc"); assert.ok(!(await sp.locator("#free").isVisible())); await c.close(); }
+ok("sign-in page mentions the free plan, but not to statement recipients");
 await browser.close(); fake.close();
 console.log(`\n${n} browser checks passed`);

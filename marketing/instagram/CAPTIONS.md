@@ -67,7 +67,7 @@ Everything you need. Nothing you don't. ✅
 
 • Commission, cleaning and expenses split the way your deal says
 • Works when Airbnb already splits the payout with the owner
-• Private owner links only the owner's email can open
+• Private links for you and your owner
 • Year summary
 • Your branding on every statement
 • PDF or CSV download
